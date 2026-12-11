@@ -420,7 +420,16 @@
                         <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
                         <h3 class="font-bold text-emerald-900 text-sm uppercase tracking-wide">Done</h3>
                     </div>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                        <select id="done-date-filter" title="Filter completed tasks by date" class="text-xs font-medium px-2 py-0.5 rounded-lg bg-white/80 border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500 cursor-pointer">
+                            <option value="all">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="yesterday">Yesterday</option>
+                            <option value="last7">Last 7 Days</option>
+                            <option value="this_month">This Month</option>
+                            <option value="custom">Pick Date</option>
+                        </select>
+                        <input type="date" id="done-date-picker" title="Select completed date" class="hidden text-xs font-medium px-1.5 py-0.5 rounded-lg bg-white/80 border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500">
                         <span id="done-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900">0</span>
                     </div>
                 </div>
@@ -1234,6 +1243,65 @@
                 .replace(/'/g, '&#039;');
         }
 
+        function matchesDoneDateFilter(task, filterValue) {
+            if (!filterValue || filterValue === 'all') return true;
+            if (!task.completedAt) return false;
+            const completed = new Date(task.completedAt);
+            const now = new Date();
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+
+            if (filterValue === 'today') {
+                return completed >= startOfToday && completed <= endOfToday;
+            }
+            if (filterValue === 'yesterday') {
+                const startOfYesterday = new Date(startOfToday);
+                startOfYesterday.setDate(startOfYesterday.getDate() - 1);
+                const endOfYesterday = new Date(startOfToday.getTime() - 1);
+                return completed >= startOfYesterday && completed <= endOfYesterday;
+            }
+            if (filterValue === 'last7') {
+                const startOf7Days = new Date(startOfToday);
+                startOf7Days.setDate(startOf7Days.getDate() - 6);
+                return completed >= startOf7Days && completed <= endOfToday;
+            }
+            if (filterValue === 'this_month') {
+                return completed.getFullYear() === now.getFullYear() && completed.getMonth() === now.getMonth();
+            }
+            if (filterValue === 'custom') {
+                const picker = document.getElementById('done-date-picker');
+                if (!picker || !picker.value) return true;
+                const [y, m, d] = picker.value.split('-').map(Number);
+                return completed.getFullYear() === y && completed.getMonth() === (m - 1) && completed.getDate() === d;
+            }
+            return true;
+        }
+
+        const doneDateFilterSelect = document.getElementById('done-date-filter');
+        const doneDatePicker = document.getElementById('done-date-picker');
+        if (doneDateFilterSelect) {
+            doneDateFilterSelect.addEventListener('change', () => {
+                if (doneDatePicker) {
+                    if (doneDateFilterSelect.value === 'custom') {
+                        doneDatePicker.classList.remove('hidden');
+                        if (!doneDatePicker.value) {
+                            const now = new Date();
+                            const yyyy = now.getFullYear();
+                            const mm = String(now.getMonth() + 1).padStart(2, '0');
+                            const dd = String(now.getDate()).padStart(2, '0');
+                            doneDatePicker.value = `${yyyy}-${mm}-${dd}`;
+                        }
+                    } else {
+                        doneDatePicker.classList.add('hidden');
+                    }
+                }
+                renderAllTasks();
+            });
+        }
+        if (doneDatePicker) {
+            doneDatePicker.addEventListener('change', () => renderAllTasks());
+        }
+
         // --- Render Tasks onto Board with Active Filters & Sorting ---
         function renderAllTasks() {
             // Clear containers
@@ -1315,6 +1383,9 @@
                     inprogressTasksContainer.appendChild(card);
                     inprogressCount++;
                 } else if (task.status === 'done') {
+                    const doneDateFilterEl = document.getElementById('done-date-filter');
+                    const doneDateFilter = doneDateFilterEl ? doneDateFilterEl.value : 'all';
+                    if (!matchesDoneDateFilter(task, doneDateFilter)) return;
                     doneTasksContainer.appendChild(card);
                     doneCount++;
                 }
