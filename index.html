@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,27 +29,34 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #f8fafc;
         }
+
         .font-mono {
             font-family: 'JetBrains Mono', monospace;
         }
+
         /* Custom scrollbars */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
+
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 9999px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
@@ -57,18 +65,22 @@
         .kanban-column {
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         .kanban-column.drag-over {
             background-color: #e0e7ff !important;
             border-color: #6366f1 !important;
             box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
         }
+
         .task-card {
             cursor: grab;
             transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
         }
+
         .task-card:active {
             cursor: grabbing;
         }
+
         .task-card.dragging {
             opacity: 0.45;
             transform: scale(0.98);
@@ -76,10 +88,22 @@
 
         /* Pulsing indicator for active timers */
         @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
         }
+
         .pulse-active {
             animation: pulse-ring 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
         }
@@ -96,6 +120,7 @@
         }
     </style>
 </head>
+
 <body class="min-h-screen text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
     <canvas id="confetti-canvas"></canvas>
 
@@ -105,17 +130,24 @@
             <div class="flex items-center justify-between h-16">
                 <!-- Brand & Logo -->
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="text-xl font-bold bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-800 bg-clip-text text-transparent">ProScheduler</h1>
-                            <span class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full">Local Edition</span>
+                            <h1
+                                class="text-xl font-bold bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-800 bg-clip-text text-transparent">
+                                ProScheduler</h1>
+                            <span
+                                class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full">Local
+                                Edition</span>
                         </div>
-                        <p class="text-xs text-slate-500 hidden sm:block">Schedule tasks, pause & resume progress, and track time spent</p>
+                        <p class="text-xs text-slate-500 hidden sm:block">Schedule tasks, pause & resume progress, and
+                            track time spent</p>
                     </div>
                 </div>
 
@@ -123,48 +155,87 @@
                 <div class="flex items-center gap-2">
                     <!-- Backup & Data Controls -->
                     <div class="relative inline-block text-left">
-                        <button id="data-menu-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
+                        <button id="data-menu-btn"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
                             <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                             </svg>
                             <span>Data & Backup</span>
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
                         </button>
                         <!-- Dropdown -->
-                        <div id="data-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-xl ring-1 ring-black/5 border border-slate-100 py-1.5 z-50">
-                            <button id="export-json-btn" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        <div id="data-dropdown"
+                            class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-xl ring-1 ring-black/5 border border-slate-100 py-1.5 z-50">
+                            <button id="export-json-btn"
+                                class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
                                 Export Backup (JSON)
                             </button>
-                            <button id="export-csv-btn" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                            <button id="export-csv-btn"
+                                class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
                                 Export Timesheet (CSV)
                             </button>
-                            <label for="import-json-input" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2 cursor-pointer">
-                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+                            <label for="import-json-input"
+                                class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 flex items-center gap-2 cursor-pointer">
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                </svg>
                                 Import Backup (JSON)
                             </label>
                             <input type="file" id="import-json-input" accept=".json" class="hidden">
                             <hr class="my-1 border-slate-100">
-                            <button id="load-sample-btn" class="w-full text-left px-4 py-2 text-xs text-amber-700 hover:bg-amber-50 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            <button id="load-sample-btn"
+                                class="w-full text-left px-4 py-2 text-xs text-amber-700 hover:bg-amber-50 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
                                 Load Sample Tasks
                             </button>
                             <hr class="my-1 border-slate-100">
-                            <button id="clear-completed-btn" class="w-full text-left px-4 py-2 text-xs text-orange-600 hover:bg-orange-50 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            <button id="clear-completed-btn"
+                                class="w-full text-left px-4 py-2 text-xs text-orange-600 hover:bg-orange-50 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
                                 Clear Completed Tasks
                             </button>
-                            <button id="clear-all-btn" class="w-full text-left px-4 py-2 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                            <button id="clear-all-btn"
+                                class="w-full text-left px-4 py-2 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
                                 Clear All Tasks
                             </button>
                         </div>
                     </div>
 
                     <!-- Quick Add Trigger Button -->
-                    <button id="toggle-add-panel-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                    <button id="toggle-add-panel-btn"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
                         <span>New Task</span>
                     </button>
                 </div>
@@ -183,7 +254,10 @@
                     <p id="stat-total" class="text-2xl font-bold text-slate-800 mt-0.5">0</p>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
                 </div>
             </div>
 
@@ -192,20 +266,26 @@
                 <div>
                     <div class="flex items-center gap-1.5">
                         <p class="text-xs font-medium text-slate-500">In Progress</p>
-                        <span id="stat-active-badge" class="hidden text-[10px] font-bold px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-full animate-pulse">Running</span>
+                        <span id="stat-active-badge"
+                            class="hidden text-[10px] font-bold px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded-full animate-pulse">Running</span>
                     </div>
                     <div class="flex items-baseline gap-2 mt-0.5">
                         <p id="stat-inprogress" class="text-2xl font-bold text-amber-600">0</p>
-                        <span id="stat-inprogress-breakdown" class="text-xs text-slate-400 font-medium">0 active · 0 paused</span>
+                        <span id="stat-inprogress-breakdown" class="text-xs text-slate-400 font-medium">0 active · 0
+                            paused</span>
                     </div>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
                 </div>
             </div>
 
             <!-- Completed -->
-            <div class="bg-white p-4 rounded-xl border border-emerald-200/80 shadow-xs flex items-center justify-between">
+            <div
+                class="bg-white p-4 rounded-xl border border-emerald-200/80 shadow-xs flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-slate-500">Completed</p>
                     <div class="flex items-baseline gap-2 mt-0.5">
@@ -214,51 +294,69 @@
                     </div>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
                 </div>
             </div>
 
             <!-- Total Working Time -->
-            <div class="bg-white p-4 rounded-xl border border-indigo-200/80 shadow-xs flex items-center justify-between">
+            <div
+                class="bg-white p-4 rounded-xl border border-indigo-200/80 shadow-xs flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-slate-500">Total Work Time</p>
                     <p id="stat-total-time" class="text-2xl font-bold text-indigo-600 font-mono mt-0.5">00m 00s</p>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
                 </div>
             </div>
 
             <!-- Overdue Tasks -->
-            <div class="bg-white p-4 rounded-xl border border-rose-200/80 shadow-xs flex items-center justify-between col-span-2 sm:col-span-1">
+            <div
+                class="bg-white p-4 rounded-xl border border-rose-200/80 shadow-xs flex items-center justify-between col-span-2 sm:col-span-1">
                 <div>
                     <p class="text-xs font-medium text-slate-500">Overdue Tasks</p>
                     <p id="stat-overdue" class="text-2xl font-bold text-rose-600 mt-0.5">0</p>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
                 </div>
             </div>
         </section>
 
         <!-- New Task Creation Form Panel -->
-        <section id="add-task-panel" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 transition-all">
+        <section id="add-task-panel"
+            class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 transition-all">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
                     <h2 class="text-base font-bold text-slate-800">Schedule New Task</h2>
                 </div>
-                <span class="text-xs text-slate-400">Press <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px] font-mono">Enter</kbd> to quickly add</span>
+                <span class="text-xs text-slate-400">Press <kbd
+                        class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[10px] font-mono">Enter</kbd>
+                    to quickly add</span>
             </div>
 
             <div class="space-y-4">
                 <!-- Title & Add Button -->
                 <div class="flex flex-col sm:flex-row gap-3">
                     <div class="relative flex-grow">
-                        <input type="text" id="task-title-input" placeholder="What needs to be scheduled or done?" class="w-full pl-4 pr-10 py-3 bg-slate-50 hover:bg-slate-50/70 focus:bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-sm font-medium transition-all">
+                        <input type="text" id="task-title-input" placeholder="What needs to be scheduled or done?"
+                            class="w-full pl-4 pr-10 py-3 bg-slate-50 hover:bg-slate-50/70 focus:bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-sm font-medium transition-all">
                     </div>
-                    <button id="add-task-btn" class="sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-indigo-200 hover:shadow-indigo-300 transition-all flex items-center justify-center gap-2 shrink-0">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+                    <button id="add-task-btn"
+                        class="sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-indigo-200 hover:shadow-indigo-300 transition-all flex items-center justify-center gap-2 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
                         <span>Add to Schedule</span>
                     </button>
                 </div>
@@ -267,29 +365,48 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 pt-1 text-xs">
                     <!-- Scheduled Date & Time -->
                     <div>
-                        <label for="task-date-input" class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        <label for="task-date-input"
+                            class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
                             Scheduled Date & Time
                         </label>
-                        <input type="datetime-local" id="task-date-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
+                        <input type="datetime-local" id="task-date-input"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
                     </div>
 
                     <!-- Approx. Completion Date (Optional) -->
                     <div>
-                        <label for="task-estimated-date-input" class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                        <label for="task-estimated-date-input"
+                            class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
                             Approx. Completion (Optional)
                         </label>
-                        <input type="datetime-local" id="task-estimated-date-input" title="Target/Approximate completion date (optional)" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none text-xs text-slate-700">
+                        <input type="datetime-local" id="task-estimated-date-input"
+                            title="Target/Approximate completion date (optional)"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none text-xs text-slate-700">
                     </div>
 
                     <!-- Priority Selector -->
                     <div>
-                        <label for="task-priority-input" class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>
+                        <label for="task-priority-input"
+                            class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                            </svg>
                             Priority
                         </label>
-                        <select id="task-priority-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
+                        <select id="task-priority-input"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
                             <option value="medium" selected>🟡 Medium Priority</option>
                             <option value="high">🟠 High Priority</option>
                             <option value="urgent">🔴 Urgent / Critical</option>
@@ -299,11 +416,18 @@
 
                     <!-- Category / Tag -->
                     <div>
-                        <label for="task-category-input" class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-violet-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
+                        <label for="task-category-input"
+                            class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-violet-500" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                            </svg>
                             Category / Tag
                         </label>
-                        <input type="text" id="task-category-input" placeholder="e.g. Work, Meeting, Dev, Personal" list="category-suggestions" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
+                        <input type="text" id="task-category-input" placeholder="e.g. Work, Meeting, Dev, Personal"
+                            list="category-suggestions"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
                         <datalist id="category-suggestions">
                             <option value="Feature">
                             <option value="Bug Fix">
@@ -316,11 +440,17 @@
 
                     <!-- Optional Short Description / Note -->
                     <div>
-                        <label for="task-desc-input" class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
+                        <label for="task-desc-input"
+                            class="block font-semibold text-slate-600 mb-1 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h7" />
+                            </svg>
                             Notes (Optional)
                         </label>
-                        <input type="text" id="task-desc-input" placeholder="Brief notes or acceptance criteria" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
+                        <input type="text" id="task-desc-input" placeholder="Brief notes or acceptance criteria"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none text-xs text-slate-700">
                     </div>
                 </div>
             </div>
@@ -331,15 +461,22 @@
             <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
                 <!-- Search Bar -->
                 <div class="relative flex-grow max-w-lg">
-                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                    <input type="text" id="search-input" placeholder="Search tasks by title, note, or category..." class="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none focus:border-indigo-500 focus:bg-white transition-colors">
-                    <button id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search tasks by title, note, or category..."
+                        class="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none focus:border-indigo-500 focus:bg-white transition-colors">
+                    <button id="clear-search-btn"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
                 </div>
 
                 <!-- Filters & Sort Group -->
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                     <!-- Filter Priority -->
-                    <select id="filter-priority" class="px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium outline-none focus:border-indigo-500">
+                    <select id="filter-priority"
+                        class="px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium outline-none focus:border-indigo-500">
                         <option value="all">All Priorities</option>
                         <option value="urgent">🔴 Urgent</option>
                         <option value="high">🟠 High</option>
@@ -348,7 +485,8 @@
                     </select>
 
                     <!-- Filter Due / Schedule Date -->
-                    <select id="filter-due" class="px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium outline-none focus:border-indigo-500">
+                    <select id="filter-due"
+                        class="px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium outline-none focus:border-indigo-500">
                         <option value="all">All Dates</option>
                         <option value="overdue">⚠️ Overdue Only</option>
                         <option value="today">📅 Due Today</option>
@@ -358,7 +496,8 @@
                     </select>
 
                     <!-- Sort By -->
-                    <select id="sort-by" class="px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium outline-none focus:border-indigo-500">
+                    <select id="sort-by"
+                        class="px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 font-medium outline-none focus:border-indigo-500">
                         <option value="created_desc">Created (Newest First)</option>
                         <option value="date_asc">Scheduled Date (Soonest First)</option>
                         <option value="target_asc">Target Finish (Soonest First)</option>
@@ -368,25 +507,40 @@
                     </select>
 
                     <!-- Reset Filters Button -->
-                    <button id="reset-filters-btn" title="Reset all filters" class="px-2.5 py-2 text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors font-medium">
+                    <button id="reset-filters-btn" title="Reset all filters"
+                        class="px-2.5 py-2 text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors font-medium">
                         Reset
                     </button>
+
+                    <!-- View Mode Toggle -->
+                    <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 ml-1">
+                        <button id="view-board-btn" type="button" title="Board View"
+                            class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-white text-indigo-600 shadow-2xs cursor-pointer">
+                            Board
+                        </button>
+                        <button id="view-table-btn" type="button" title="Table List View"
+                            class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-600 hover:text-slate-900 cursor-pointer">
+                            Table
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Kanban Board Columns -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section id="kanban-board-section" class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
             <!-- COLUMN 1: TO DO -->
-            <div id="todo-column" class="kanban-column bg-slate-100/80 border-2 border-slate-200/90 rounded-2xl p-4 flex flex-col min-h-[500px]">
+            <div id="todo-column"
+                class="kanban-column bg-slate-100/80 border-2 border-slate-200/90 rounded-2xl p-4 flex flex-col min-h-[500px]">
                 <!-- Column Header -->
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded-full bg-slate-400"></span>
                         <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide">To Do</h3>
                     </div>
-                    <span id="todo-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0</span>
+                    <span id="todo-count"
+                        class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">0</span>
                 </div>
                 <!-- Drop Container -->
                 <div id="todo-tasks" class="space-y-3 flex-grow min-h-[400px]">
@@ -395,7 +549,8 @@
             </div>
 
             <!-- COLUMN 2: IN PROGRESS (With Active/Pause Timers) -->
-            <div id="inprogress-column" class="kanban-column bg-amber-50/60 border-2 border-amber-200/70 rounded-2xl p-4 flex flex-col min-h-[500px]">
+            <div id="inprogress-column"
+                class="kanban-column bg-amber-50/60 border-2 border-amber-200/70 rounded-2xl p-4 flex flex-col min-h-[500px]">
                 <!-- Column Header -->
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-amber-200/80">
                     <div class="flex items-center gap-2">
@@ -403,7 +558,8 @@
                         <h3 class="font-bold text-amber-900 text-sm uppercase tracking-wide">In Progress</h3>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <span id="inprogress-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">0</span>
+                        <span id="inprogress-count"
+                            class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">0</span>
                     </div>
                 </div>
                 <!-- Drop Container -->
@@ -413,7 +569,8 @@
             </div>
 
             <!-- COLUMN 3: DONE (With Completion Details & Total Time Taken) -->
-            <div id="done-column" class="kanban-column bg-emerald-50/60 border-2 border-emerald-200/70 rounded-2xl p-4 flex flex-col min-h-[500px]">
+            <div id="done-column"
+                class="kanban-column bg-emerald-50/60 border-2 border-emerald-200/70 rounded-2xl p-4 flex flex-col min-h-[500px]">
                 <!-- Column Header -->
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-emerald-200/80">
                     <div class="flex items-center gap-2">
@@ -421,7 +578,8 @@
                         <h3 class="font-bold text-emerald-900 text-sm uppercase tracking-wide">Done</h3>
                     </div>
                     <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                        <select id="done-date-filter" title="Filter completed tasks by date" class="text-xs font-medium px-2 py-0.5 rounded-lg bg-white/80 border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500 cursor-pointer">
+                        <select id="done-date-filter" title="Filter completed tasks by date"
+                            class="text-xs font-medium px-2 py-0.5 rounded-lg bg-white/80 border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500 cursor-pointer">
                             <option value="all">All Dates</option>
                             <option value="today" selected>Today</option>
                             <option value="yesterday">Yesterday</option>
@@ -429,8 +587,10 @@
                             <option value="this_month">This Month</option>
                             <option value="custom">Pick Date</option>
                         </select>
-                        <input type="date" id="done-date-picker" title="Select completed date" class="hidden text-xs font-medium px-1.5 py-0.5 rounded-lg bg-white/80 border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500">
-                        <span id="done-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900">0</span>
+                        <input type="date" id="done-date-picker" title="Select completed date"
+                            class="hidden text-xs font-medium px-1.5 py-0.5 rounded-lg bg-white/80 border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500">
+                        <span id="done-count"
+                            class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900">0</span>
                     </div>
                 </div>
                 <!-- Drop Container -->
@@ -441,19 +601,32 @@
 
         </section>
 
+        <!-- Table List View -->
+        <section id="table-view-container" class="hidden space-y-6">
+            <!-- Table sections rendered by JS -->
+        </section>
+
     </main>
 
     <!-- Task Edit / View Modal -->
-    <div id="task-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden transform transition-all">
+    <div id="task-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div
+            class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden transform transition-all">
             <!-- Modal Header -->
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
                 <div class="flex items-center gap-2">
-                    <span id="modal-status-badge" class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">TO DO</span>
+                    <span id="modal-status-badge"
+                        class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">TO
+                        DO</span>
                     <h3 class="font-bold text-slate-800 text-base">Edit Task & Time Details</h3>
                 </div>
-                <button id="close-modal-btn" class="text-slate-400 hover:text-slate-600 rounded-lg p-1 hover:bg-slate-100">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                <button id="close-modal-btn"
+                    class="text-slate-400 hover:text-slate-600 rounded-lg p-1 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
                 </button>
             </div>
 
@@ -464,28 +637,34 @@
                 <!-- Title -->
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1 text-xs">Task Title</label>
-                    <input type="text" id="modal-title-input" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
+                    <input type="text" id="modal-title-input"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
                 </div>
 
                 <!-- Notes / Description -->
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1 text-xs">Notes & Details</label>
-                    <textarea id="modal-desc-input" rows="3" placeholder="Add detailed notes or requirements..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none"></textarea>
+                    <textarea id="modal-desc-input" rows="3" placeholder="Add detailed notes or requirements..."
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none"></textarea>
                 </div>
 
                 <!-- Scheduling & Priority Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1 text-xs">Scheduled Date & Time</label>
-                        <input type="datetime-local" id="modal-date-input" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
+                        <input type="datetime-local" id="modal-date-input"
+                            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
                     </div>
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1 text-xs">Approx. Completion (Optional)</label>
-                        <input type="datetime-local" id="modal-estimated-date-input" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none">
+                        <label class="block font-semibold text-slate-700 mb-1 text-xs">Approx. Completion
+                            (Optional)</label>
+                        <input type="datetime-local" id="modal-estimated-date-input"
+                            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 outline-none">
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1 text-xs">Priority</label>
-                        <select id="modal-priority-input" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
+                        <select id="modal-priority-input"
+                            class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
                             <option value="urgent">🔴 Urgent</option>
                             <option value="high">🟠 High</option>
                             <option value="medium">🟡 Medium</option>
@@ -497,14 +676,18 @@
                 <!-- Category -->
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1 text-xs">Category Tag</label>
-                    <input type="text" id="modal-category-input" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
+                    <input type="text" id="modal-category-input"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none">
                 </div>
 
                 <!-- Time Spent & Manual Adjustment Section -->
                 <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="font-semibold text-slate-700 flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
                             Total Time Spent In Progress
                         </span>
                         <span id="modal-time-display" class="font-mono font-bold text-sm text-indigo-600">00m 00s</span>
@@ -513,11 +696,21 @@
                     <!-- Manual time adjust buttons -->
                     <div class="flex items-center gap-2 pt-1">
                         <span class="text-[11px] text-slate-500">Quick Adjust:</span>
-                        <button type="button" class="adjust-time-btn px-2 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded text-[11px] font-medium" data-mins="5">+5m</button>
-                        <button type="button" class="adjust-time-btn px-2 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded text-[11px] font-medium" data-mins="15">+15m</button>
-                        <button type="button" class="adjust-time-btn px-2 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded text-[11px] font-medium" data-mins="60">+1h</button>
-                        <button type="button" class="adjust-time-btn px-2 py-1 bg-white hover:bg-rose-50 hover:text-rose-600 border border-slate-200 rounded text-[11px] font-medium" data-mins="-15">-15m</button>
-                        <button type="button" id="modal-reset-time-btn" class="ml-auto px-2 py-1 bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 rounded text-[11px] font-semibold">Reset Time</button>
+                        <button type="button"
+                            class="adjust-time-btn px-2 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded text-[11px] font-medium"
+                            data-mins="5">+5m</button>
+                        <button type="button"
+                            class="adjust-time-btn px-2 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded text-[11px] font-medium"
+                            data-mins="15">+15m</button>
+                        <button type="button"
+                            class="adjust-time-btn px-2 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded text-[11px] font-medium"
+                            data-mins="60">+1h</button>
+                        <button type="button"
+                            class="adjust-time-btn px-2 py-1 bg-white hover:bg-rose-50 hover:text-rose-600 border border-slate-200 rounded text-[11px] font-medium"
+                            data-mins="-15">-15m</button>
+                        <button type="button" id="modal-reset-time-btn"
+                            class="ml-auto px-2 py-1 bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 rounded text-[11px] font-semibold">Reset
+                            Time</button>
                     </div>
                 </div>
 
@@ -530,18 +723,27 @@
 
             <!-- Modal Footer -->
             <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
-                <button id="cancel-modal-btn" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-lg transition-colors">Cancel</button>
-                <button id="save-modal-btn" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors">Save Changes</button>
+                <button id="cancel-modal-btn"
+                    class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-lg transition-colors">Cancel</button>
+                <button id="save-modal-btn"
+                    class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors">Save
+                    Changes</button>
             </div>
         </div>
     </div>
 
     <!-- Custom Confirmation Modal (Clean replacement for native confirm) -->
-    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden p-6 space-y-4">
+    <div id="confirm-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div
+            class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden p-6 space-y-4">
             <div class="flex items-center gap-3">
-                <div id="confirm-icon" class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                <div id="confirm-icon"
+                    class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
                 </div>
                 <div>
                     <h4 id="confirm-title" class="font-bold text-slate-800 text-base">Confirm Action</h4>
@@ -549,8 +751,10 @@
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2">
-                <button id="confirm-cancel-btn" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
-                <button id="confirm-proceed-btn" class="px-3 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-sm">Confirm</button>
+                <button id="confirm-cancel-btn"
+                    class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                <button id="confirm-proceed-btn"
+                    class="px-3 py-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-sm">Confirm</button>
             </div>
         </div>
     </div>
@@ -1038,7 +1242,7 @@
             `;
 
             // Title & Description
-            const doneDecoration = task.status === 'done' ? 'line-through text-slate-500' : 'text-slate-800';
+            const doneDecoration = task.status === 'done' ? 'text-slate-500' : 'text-slate-800';
             let contentHtml = `
                 <div>
                     <h4 class="font-bold text-sm ${doneDecoration} leading-snug break-words">${escapeHtml(task.title)}</h4>
@@ -1059,8 +1263,8 @@
             if (task.estimatedDate) {
                 const estDate = new Date(task.estimatedDate);
                 const isPastTarget = task.status !== 'done' && estDate < new Date();
-                const targetClass = isPastTarget 
-                    ? 'bg-rose-50 text-rose-700 border-rose-200 font-semibold' 
+                const targetClass = isPastTarget
+                    ? 'bg-rose-50 text-rose-700 border-rose-200 font-semibold'
                     : 'bg-teal-50 text-teal-800 border-teal-200';
                 const targetLabel = isPastTarget
                     ? `⚠️ Past Target (${formatDateTime(estDate)})`
@@ -1314,7 +1518,7 @@
             // 1. Search Query Filter
             if (activeFilters.search) {
                 const q = activeFilters.search.toLowerCase();
-                filteredTasks = filteredTasks.filter(t => 
+                filteredTasks = filteredTasks.filter(t =>
                     (t.title && t.title.toLowerCase().includes(q)) ||
                     (t.description && t.description.toLowerCase().includes(q)) ||
                     (t.category && t.category.toLowerCase().includes(q))
@@ -1400,6 +1604,297 @@
             renderEmptyStateIfNeeded(todoTasksContainer, 'No tasks to do', 'Drag tasks here or click "+ New Task"');
             renderEmptyStateIfNeeded(inprogressTasksContainer, 'No tasks in progress', 'Move a task here to start timer');
             renderEmptyStateIfNeeded(doneTasksContainer, 'No completed tasks yet', 'Finished tasks will show completed date & time taken here');
+
+            if (viewMode === 'table') {
+                renderTableView(filteredTasks);
+            }
+        }
+
+        // --- View Mode (Board vs Table) ---
+        let viewMode = localStorage.getItem('scheduler_view_mode') || 'board';
+        const kanbanBoardSection = document.getElementById('kanban-board-section');
+        const tableViewContainer = document.getElementById('table-view-container');
+        const viewBoardBtn = document.getElementById('view-board-btn');
+        const viewTableBtn = document.getElementById('view-table-btn');
+
+        function applyViewMode() {
+            if (!kanbanBoardSection || !tableViewContainer) return;
+            if (viewMode === 'table') {
+                kanbanBoardSection.classList.add('hidden');
+                tableViewContainer.classList.remove('hidden');
+                if (viewTableBtn) {
+                    viewTableBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-2xs');
+                    viewTableBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+                }
+                if (viewBoardBtn) {
+                    viewBoardBtn.classList.remove('bg-white', 'text-indigo-600', 'shadow-2xs');
+                    viewBoardBtn.classList.add('text-slate-600', 'hover:text-slate-900');
+                }
+            } else {
+                kanbanBoardSection.classList.remove('hidden');
+                tableViewContainer.classList.add('hidden');
+                if (viewBoardBtn) {
+                    viewBoardBtn.classList.add('bg-white', 'text-indigo-600', 'shadow-2xs');
+                    viewBoardBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+                }
+                if (viewTableBtn) {
+                    viewTableBtn.classList.remove('bg-white', 'text-indigo-600', 'shadow-2xs');
+                    viewTableBtn.classList.add('text-slate-600', 'hover:text-slate-900');
+                }
+            }
+        }
+
+        if (viewBoardBtn) {
+            viewBoardBtn.addEventListener('click', () => {
+                viewMode = 'board';
+                localStorage.setItem('scheduler_view_mode', 'board');
+                applyViewMode();
+                renderAllTasks();
+            });
+        }
+        if (viewTableBtn) {
+            viewTableBtn.addEventListener('click', () => {
+                viewMode = 'table';
+                localStorage.setItem('scheduler_view_mode', 'table');
+                applyViewMode();
+                renderAllTasks();
+            });
+        }
+        applyViewMode();
+
+        let activeTableTab = 'todo';
+
+        function renderTableView(filteredTasks) {
+            if (!tableViewContainer) return;
+            tableViewContainer.innerHTML = '';
+
+            const doneDateFilterEl = document.getElementById('done-date-filter');
+            const doneDateFilter = doneDateFilterEl ? doneDateFilterEl.value : 'all';
+
+            const groups = [
+                {
+                    key: 'todo',
+                    title: 'To Do',
+                    dotClass: 'bg-slate-400',
+                    activeTabClass: 'border-slate-700 text-slate-900 bg-white',
+                    badgeClass: 'bg-slate-200 text-slate-700',
+                    items: filteredTasks.filter(t => t.status === 'todo')
+                },
+                {
+                    key: 'inprogress',
+                    title: 'In Progress',
+                    dotClass: 'bg-amber-500',
+                    activeTabClass: 'border-amber-500 text-amber-900 bg-amber-50/70',
+                    badgeClass: 'bg-amber-200 text-amber-900',
+                    items: filteredTasks.filter(t => t.status === 'inprogress')
+                },
+                {
+                    key: 'done',
+                    title: 'Done',
+                    dotClass: 'bg-emerald-500',
+                    activeTabClass: 'border-emerald-500 text-emerald-900 bg-emerald-50/70',
+                    badgeClass: 'bg-emerald-200 text-emerald-900',
+                    items: filteredTasks.filter(t => t.status === 'done' && matchesDoneDateFilter(t, doneDateFilter))
+                }
+            ];
+
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden';
+
+            // 3-Tab Header
+            const tabBar = document.createElement('div');
+            tabBar.className = 'flex flex-wrap items-center justify-between border-b border-slate-200 bg-slate-50/80 px-2 pt-2 gap-2';
+
+            const tabsLeft = document.createElement('div');
+            tabsLeft.className = 'flex items-center gap-1';
+
+            groups.forEach(group => {
+                const isActive = activeTableTab === group.key;
+                const tabBtn = document.createElement('button');
+                tabBtn.type = 'button';
+                tabBtn.className = `flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wide rounded-t-xl border-b-2 transition-colors cursor-pointer ${
+                    isActive
+                        ? group.activeTabClass
+                        : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/80'
+                }`;
+                tabBtn.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-full ${group.dotClass}"></span>
+                    <span>${group.title}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${group.badgeClass}">${group.items.length}</span>
+                `;
+                tabBtn.addEventListener('click', () => {
+                    activeTableTab = group.key;
+                    renderTableView(filteredTasks);
+                });
+                tabsLeft.appendChild(tabBtn);
+            });
+
+            tabBar.appendChild(tabsLeft);
+
+            if (activeTableTab === 'done') {
+                const doneFilterWrap = document.createElement('div');
+                doneFilterWrap.className = 'flex items-center gap-1.5 pb-2 pr-2';
+
+                const tableDoneSelect = document.createElement('select');
+                tableDoneSelect.className = 'text-xs font-medium px-2 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500 cursor-pointer';
+                tableDoneSelect.innerHTML = `
+                    <option value="all">All Dates</option>
+                    <option value="today">Today</option>
+                    <option value="yesterday">Yesterday</option>
+                    <option value="last7">Last 7 Days</option>
+                    <option value="this_month">This Month</option>
+                    <option value="custom">Pick Date</option>
+                `;
+                tableDoneSelect.value = doneDateFilter;
+
+                const tableDonePicker = document.createElement('input');
+                tableDonePicker.type = 'date';
+                tableDonePicker.className = `${doneDateFilter === 'custom' ? '' : 'hidden '}text-xs font-medium px-1.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-900 outline-none focus:border-emerald-500`;
+                if (doneDatePicker && doneDatePicker.value) {
+                    tableDonePicker.value = doneDatePicker.value;
+                }
+
+                tableDoneSelect.addEventListener('change', () => {
+                    if (doneDateFilterSelect) doneDateFilterSelect.value = tableDoneSelect.value;
+                    if (tableDoneSelect.value === 'custom') {
+                        tableDonePicker.classList.remove('hidden');
+                        if (!tableDonePicker.value) {
+                            const now = new Date();
+                            tableDonePicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                        }
+                        if (doneDatePicker) {
+                            doneDatePicker.classList.remove('hidden');
+                            doneDatePicker.value = tableDonePicker.value;
+                        }
+                    } else {
+                        tableDonePicker.classList.add('hidden');
+                        if (doneDatePicker) doneDatePicker.classList.add('hidden');
+                    }
+                    renderAllTasks();
+                });
+
+                tableDonePicker.addEventListener('change', () => {
+                    if (doneDatePicker) doneDatePicker.value = tableDonePicker.value;
+                    renderAllTasks();
+                });
+
+                doneFilterWrap.appendChild(tableDoneSelect);
+                doneFilterWrap.appendChild(tableDonePicker);
+                tabBar.appendChild(doneFilterWrap);
+            }
+
+            card.appendChild(tabBar);
+
+            const activeGroup = groups.find(g => g.key === activeTableTab) || groups[0];
+
+            if (activeGroup.items.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'p-10 text-center text-xs text-slate-400';
+                empty.textContent = `No tasks in ${activeGroup.title}`;
+                card.appendChild(empty);
+                tableViewContainer.appendChild(card);
+                return;
+            }
+
+            const tableWrapper = document.createElement('div');
+            tableWrapper.className = 'overflow-x-auto';
+
+            const table = document.createElement('table');
+            table.className = 'w-full text-left border-collapse';
+            table.innerHTML = `
+                <thead>
+                    <tr class="border-b border-slate-200/80 bg-slate-50/70 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                        <th class="py-2.5 px-4">Task</th>
+                        <th class="py-2.5 px-3 w-28">Priority</th>
+                        <th class="py-2.5 px-3 w-44">Dates</th>
+                        <th class="py-2.5 px-3 w-28">Time</th>
+                        <th class="py-2.5 px-4 w-52 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs"></tbody>
+            `;
+
+            const tbody = table.querySelector('tbody');
+            activeGroup.items.forEach(task => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50/80 transition-colors';
+
+                    const priorityStyles = {
+                        urgent: { label: 'Urgent', badgeClass: 'bg-rose-100 text-rose-700' },
+                        high: { label: 'High', badgeClass: 'bg-orange-100 text-orange-700' },
+                        medium: { label: 'Medium', badgeClass: 'bg-amber-100 text-amber-700' },
+                        low: { label: 'Low', badgeClass: 'bg-emerald-100 text-emerald-700' }
+                    };
+                    const pBadge = priorityStyles[task.priority] || priorityStyles.medium;
+                    const doneTitleClass = task.status === 'done' ? 'text-slate-500' : 'text-slate-800';
+                    const catHtml = task.category ? `<span class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium ml-1.5">${escapeHtml(task.category)}</span>` : '';
+
+                    let dateText = '-';
+                    if (task.status === 'done' && task.completedAt) {
+                        dateText = `Done: ${new Date(task.completedAt).toLocaleDateString()}`;
+                    } else if (task.scheduledDate) {
+                        dateText = `Due: ${new Date(task.scheduledDate).toLocaleDateString()}`;
+                    } else if (task.estimatedDate) {
+                        dateText = `Target: ${new Date(task.estimatedDate).toLocaleDateString()}`;
+                    }
+
+                    const timeMs = getCurrentTaskTimeMs(task);
+                    const timeText = timeMs > 0 ? formatDuration(timeMs) : '-';
+
+                    let moveBtns = '';
+                    if (task.status === 'todo') {
+                        moveBtns = `<button data-action="start" class="px-2 py-1 text-[11px] font-medium text-amber-700 bg-amber-100 hover:bg-amber-200 rounded transition-colors">▶ Start</button>
+                                    <button data-action="done" class="px-2 py-1 text-[11px] font-medium text-emerald-700 bg-emerald-100 hover:bg-emerald-200 rounded transition-colors">✓ Done</button>`;
+                    } else if (task.status === 'inprogress') {
+                        moveBtns = `<button data-action="todo" class="px-2 py-1 text-[11px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded transition-colors">← To Do</button>
+                                    <button data-action="done" class="px-2 py-1 text-[11px] font-medium text-emerald-700 bg-emerald-100 hover:bg-emerald-200 rounded transition-colors">✓ Done</button>`;
+                    } else {
+                        moveBtns = `<button data-action="todo" class="px-2 py-1 text-[11px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded transition-colors">↺ Reopen</button>`;
+                    }
+
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-4">
+                            <div class="font-semibold ${doneTitleClass}">${escapeHtml(task.title)}${catHtml}</div>
+                            ${task.description ? `<div class="text-[11px] text-slate-400 truncate max-w-md mt-0.5">${escapeHtml(task.description)}</div>` : ''}
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${pBadge.badgeClass}">${pBadge.label}</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${dateText}</td>
+                        <td class="py-2.5 px-3 font-mono text-slate-600 whitespace-nowrap">${timeText}</td>
+                        <td class="py-2.5 px-4 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                ${moveBtns}
+                                <button data-action="edit" class="px-2 py-1 text-[11px] font-medium text-indigo-600 hover:bg-indigo-50 rounded transition-colors">Edit</button>
+                                <button data-action="delete" class="px-2 py-1 text-[11px] font-medium text-rose-600 hover:bg-rose-50 rounded transition-colors">Del</button>
+                            </div>
+                        </td>
+                    `;
+
+                    tr.querySelectorAll('button[data-action]').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const action = btn.getAttribute('data-action');
+                            if (action === 'start') moveTask(task.id, 'inprogress');
+                            else if (action === 'done') moveTask(task.id, 'done');
+                            else if (action === 'todo') moveTask(task.id, 'todo');
+                            else if (action === 'edit') openEditModal(task.id);
+                            else if (action === 'delete') {
+                                if (confirm(`Delete "${task.title}"?`)) {
+                                    tasks = tasks.filter(t => t.id !== task.id);
+                                    saveTasks();
+                                    renderAllTasks();
+                                }
+                            }
+                        });
+                    });
+
+                    tbody.appendChild(tr);
+                });
+
+                tableWrapper.appendChild(table);
+                card.appendChild(tableWrapper);
+                tableViewContainer.appendChild(card);
         }
 
         function renderEmptyStateIfNeeded(container, title, subtitle) {
@@ -1852,4 +2347,5 @@
         });
     </script>
 </body>
+
 </html>
