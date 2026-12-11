@@ -2050,6 +2050,11 @@
         }
 
         closeModalBtn.addEventListener('click', closeEditModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && taskModal && !taskModal.classList.contains('hidden')) {
+                closeEditModal();
+            }
+        });
         cancelModalBtn.addEventListener('click', closeEditModal);
 
         saveModalBtn.addEventListener('click', () => {
