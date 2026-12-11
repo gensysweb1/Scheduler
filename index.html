@@ -877,18 +877,27 @@
         }
 
         // Helper: Format Date & Time for display
+        function formatDateDDMMMYYYY(dateVal) {
+            if (!dateVal) return '';
+            const date = new Date(dateVal);
+            if (isNaN(date.getTime())) return '';
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const dd = String(date.getDate()).padStart(2, '0');
+            const mmm = months[date.getMonth()];
+            const yyyy = date.getFullYear();
+            return `${dd}-${mmm}-${yyyy}`;
+        }
+
         function formatDateTime(dateVal) {
             if (!dateVal) return '';
             const date = new Date(dateVal);
             if (isNaN(date.getTime())) return '';
-            return date.toLocaleString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric',
+            const timeStr = date.toLocaleString('en-US', {
                 hour: 'numeric',
                 minute: '2-digit',
                 hour12: true
             });
+            return `${formatDateDDMMMYYYY(date)} ${timeStr}`;
         }
 
         // Helper: Check Due Status (Overdue, Due Today, Upcoming)
@@ -1354,7 +1363,7 @@
             // Quick Status Transition Arrow Buttons
             let quickActionsHtml = `
                 <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-                    <span class="text-[10px] text-slate-400">Created ${new Date(task.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                    <span class="text-[10px] text-slate-400">Created ${formatDateDDMMMYYYY(task.createdAt)}</span>
                     <div class="flex items-center gap-1">
                         ${task.status !== 'todo' ? `
                             <button class="move-todo-btn px-2 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded transition-colors" title="Move to To Do">
@@ -1831,11 +1840,11 @@
 
                     let dateText = '-';
                     if (task.status === 'done' && task.completedAt) {
-                        dateText = `Done: ${new Date(task.completedAt).toLocaleDateString()}`;
+                        dateText = `Done: ${formatDateDDMMMYYYY(task.completedAt)}`;
                     } else if (task.scheduledDate) {
-                        dateText = `Due: ${new Date(task.scheduledDate).toLocaleDateString()}`;
+                        dateText = `Due: ${formatDateDDMMMYYYY(task.scheduledDate)}`;
                     } else if (task.estimatedDate) {
-                        dateText = `Target: ${new Date(task.estimatedDate).toLocaleDateString()}`;
+                        dateText = `Target: ${formatDateDDMMMYYYY(task.estimatedDate)}`;
                     }
 
                     const timeMs = getCurrentTaskTimeMs(task);
